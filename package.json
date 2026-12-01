@@ -1,0 +1,36 @@
+{
+  "name": "one-more-clue",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "addresses": "node dist/scripts/diana.js addresses",
+    "deploy": "node dist/scripts/diana.js deploy",
+    "window": "node dist/scripts/diana.js window",
+    "link": "node dist/scripts/diana.js link",
+    "session": "node dist/scripts/diana.js session",
+    "revoke": "node dist/scripts/diana.js revoke",
+    "replay": "node dist/scripts/replay.js",
+    "viewer": "node scripts/serve.mjs",
+    "capture": "node scripts/capture.mjs"
+  },
+  "dependencies": {
+    "@cosmjs/stargate": "0.39.0",
+    "@noble/curves": "1.9.7",
+    "@qorechain/evm": "0.14.0",
+    "@qorechain/qoresign": "0.2.0",
+    "@qorechain/sdk": "0.14.0",
+    "viem": "2.53.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.15",
+    "playwright": "1.61.1",
+    "typescript": "5.9.3"
+  }
+}

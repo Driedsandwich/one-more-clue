@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Replay an agent solving a riddle with a QoreChain testnet budget.">
+  <title>One More Clue · Session replay</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./viewer.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="page header-content">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true">?</span> One More Clue</a>
+      <div class="header-actions">
+        <span class="network"><i></i> QoreChain Diana</span>
+        <button id="import" class="button quiet" type="button">Import replay <span aria-hidden="true">↗</span></button>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </header>
+  <main class="page">
+    <div class="page-intro">
+      <div>
+        <p class="eyebrow">POST-QUANTUM AI AGENTS</p>
+        <h1>Session replay</h1>
+      </div>
+      <div class="session-picker">
+        <label for="session">Riddle</label>
+        <select id="session">
+          <option value="borrowed-shape">Borrowed Shape</option>
+          <option value="paper-orbit">Paper Orbit</option>
+          <option value="last-passenger">Last Passenger</option>
+        </select>
+      </div>
+    </div>
+    <p class="error" id="error" role="alert" hidden></p>
+    <div class="summary">
+      <section class="riddle panel" aria-labelledby="riddle-title">
+        <div class="topography" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <h2 class="eyebrow" id="riddle-title">The riddle</h2>
+        <blockquote id="prompt">Loading replay…</blockquote>
+        <p id="riddle-caption" class="riddle-caption"></p>
+      </section>
+      <section class="budget panel" aria-labelledby="budget-title">
+        <div class="budget-header">
+          <h2 id="budget-title" class="eyebrow">SESSION BUDGET</h2>
+          <span class="source" id="source">Offline example</span>
+        </div>
+        <div class="amount"><span id="remaining">—</span> <span class="unit">QOR</span></div>
+        <div class="meter" id="meter" aria-hidden="true"><span></span></div>
+        <div class="budget-facts">
+          <div><span>Starting budget</span><strong id="starting">—</strong></div>
+          <div><span>Each clue</span><strong id="price">0.05 QOR</strong></div>
+        </div>
+      </section>
+    </div>
+    <div class="replay-grid">
+      <section class="timeline panel" aria-labelledby="timeline-title">
+        <div class="section-head"><h2 id="timeline-title">Session timeline</h2><span id="position" class="muted"></span></div>
+        <ol id="steps"></ol>
+      </section>
+      <section id="detail" class="detail panel" aria-labelledby="detail-title">
+        <div class="detail-body" id="detail-body" aria-live="polite"></div>
+        <div class="controls">
+          <button id="previous" class="button quiet" type="button" disabled>← Previous</button>
+          <button id="next" class="button primary" type="button" disabled>Next step →</button>
+        </div>
+      </section>
+    </div>
+    <footer class="footer">
+      <span id="provenance">The example replay uses illustrative payment outcomes.</span>
+      <span>Build Before Q-Day</span>
+    </footer>
+  </main>
+</body>
+</html>

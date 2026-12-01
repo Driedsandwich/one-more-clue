@@ -1,0 +1,112 @@
+{
+  "schema": "one-more-clue/replay/v1",
+  "source": "illustrative",
+  "chainId": "qorechain-diana",
+  "sessionId": "0xa4ebd50cbdd22e0ddbeba061b38a6168caf513af8ff4f3b37c4810cff980a5c9",
+  "offer": {
+    "id": "last-passenger",
+    "title": "Last Passenger",
+    "prompt": "I travel down the hall only after you do. I arrive in pieces, a little smaller each time, and never need a door opened. What am I?",
+    "candidates": [
+      {
+        "answer": "A shadow",
+        "weight": 45
+      },
+      {
+        "answer": "An echo",
+        "weight": 31
+      },
+      {
+        "answer": "A draft",
+        "weight": 16
+      },
+      {
+        "answer": "A scent",
+        "weight": 8
+      }
+    ],
+    "expectedGainsBps": [
+      1136,
+      4364,
+      0
+    ]
+  },
+  "budgetUqor": 100000,
+  "dailyLimitUqor": 100000,
+  "solveValueUqor": 500000,
+  "events": [
+    {
+      "kind": "opened",
+      "messages": [],
+      "remainingUqor": 100000
+    },
+    {
+      "kind": "purchase",
+      "decision": {
+        "guess": "A shadow",
+        "confidenceBps": 4500,
+        "gainBps": 1136,
+        "expectedValueUqor": 56800,
+        "action": "buy",
+        "reason": "The expected gain exceeds the price and the clue fits the budget."
+      },
+      "clueNumber": 1,
+      "clue": "People hear me without seeing anything move.",
+      "payment": {
+        "outcome": "paid",
+        "commitment": "0x366b8778f4b2cc6ae15608ebd9ab56de1a323c4ef03e55fcda83d988de811ef2",
+        "valueUqor": 50000,
+        "reason": "Illustrative fixed-price purchase."
+      },
+      "messages": [],
+      "remainingUqor": 50000
+    },
+    {
+      "kind": "purchase",
+      "decision": {
+        "guess": "An echo",
+        "confidenceBps": 5636,
+        "gainBps": 4364,
+        "expectedValueUqor": 218200,
+        "action": "buy",
+        "reason": "The expected gain exceeds the price and the clue fits the budget."
+      },
+      "clueNumber": 2,
+      "clue": "A clap can send me ahead and bring me back.",
+      "payment": {
+        "outcome": "paid",
+        "commitment": "0x3c04c92d64820a4a4beb4a70be88018a5ea4fa1e608537d5eeb3b78048353159",
+        "valueUqor": 50000,
+        "reason": "Illustrative fixed-price purchase."
+      },
+      "messages": [],
+      "remainingUqor": 0
+    },
+    {
+      "kind": "guess",
+      "decision": {
+        "guess": "An echo",
+        "confidenceBps": 10000,
+        "gainBps": 0,
+        "expectedValueUqor": 0,
+        "action": "guess",
+        "reason": "The remaining budget cannot buy another clue."
+      },
+      "guess": "An echo",
+      "solved": true,
+      "messages": [],
+      "remainingUqor": 0
+    },
+    {
+      "kind": "refusal",
+      "clueNumber": 3,
+      "payment": {
+        "outcome": "limit-refused",
+        "valueUqor": 50000,
+        "reason": "Daily uqor allowance exhausted."
+      },
+      "messages": [],
+      "remainingUqor": 0
+    }
+  ]
+}

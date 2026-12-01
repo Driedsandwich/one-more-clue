@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One More Clue · Cover</title>
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    body { background: #131d17; }
+    .cover {
+      width: 100vw; height: 100vh; display: grid; grid-template-columns: 1.11fr .89fr;
+      align-items: center; padding: 76px 100px; gap: 38px; position: relative; isolation: isolate;
+      overflow: hidden; background: linear-gradient(129deg,#1b2820,#17241b 63%,#203520);
+    }
+    .frame { position: absolute; inset: 34px; border: 1px solid #b5df8b40; pointer-events: none; }
+    .cover .eyebrow { font-size: 17px; letter-spacing: .15em; }
+    .cover h1 { font-family: Georgia,"DejaVu Serif",serif; font-size: clamp(74px,8.45vw,145px); font-weight: 400; line-height: .89; letter-spacing: -.075em; margin: 31px 0; }
+    .cover h1 span { color: #d8f998; }
+    .lead { margin: 0; max-width: 580px; color: #e4ebdd; font-size: clamp(20px,1.9vw,32px); line-height: 1.4; letter-spacing: -.035em; }
+    .cover-bottom { position: absolute; left: 100px; right: 100px; bottom: 70px; display: flex; justify-content: space-between; color: #d5e3cf; font: 600 15px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .1em; }
+    .diagram { position: relative; height: 468px; display: grid; place-items: center; }
+    .orbit { border: 1px solid #cde99f48; inset: 1px 0; position: absolute; border-radius: 47%; transform: rotate(-27deg); z-index: -1; }
+    .orbit.second { inset: 31px 29px; border-color: #c6ee7974; }
+    .ticket {
+      position: absolute; width: 330px; height: 370px; border-radius: 22px; border: 1px solid #c8e7a0;
+      box-shadow: 0 15px 30px #10181165; display: flex; flex-direction: column; padding: 27px;
+      transform: translate(-21px,-15px) rotate(-12deg);
+      background: #d6f78f; color: #202d1d;
+    }
+    .ticket.back { transform: translate(80px,18px) rotate(13deg); background: #384b38; border-color: #a7c79a; }
+    .ticket b { font: 700 15px/1 var(--mono); letter-spacing: .13em; text-transform: uppercase; }
+    .ticket .question { font: 400 207px/.94 Georgia,serif; margin: auto; }
+    .ticket .value { border-top: 1px solid #50663880; padding-top: 14px; font: 700 16px/1 var(--mono); }
+    .lock { position: absolute; left: 57%; top: 72%; transform: rotate(6deg); color: #332417; background: #ffd094; font: 700 15px/1 var(--mono); white-space: nowrap; padding: 15px 15px; border-radius: 7px; box-shadow: 0 6px 18px #111a13a9; }
+  </style>
+</head>
+<body>
+  <main class="cover">
+    <div class="frame" aria-hidden="true"></div>
+    <div>
+      <p class="eyebrow">POST-QUANTUM AI AGENTS</p>
+      <h1>One More<br><span>Clue.</span></h1>
+      <p class="lead">An agent buys clues to solve a riddle.<br>QoreChain enforces the budget.</p>
+    </div>
+    <div class="diagram" aria-hidden="true">
+      <div class="orbit"></div><div class="orbit second"></div>
+      <div class="ticket back"></div>
+      <div class="ticket"><b>Clue Shop</b><span class="question">?</span><span class="value">0.05 QOR / clue</span></div>
+      <div class="lock">× Spending limit</div>
+    </div>
+    <div class="cover-bottom"><span>Build Before Q-Day</span><span>QoreChain Diana</span></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Threat model
+
+## Assets and roles
+
+The player’s Diana funds, the seller’s clue receipts, relayer fees and the integrity of the messages are the assets. Each paid clue costs 0.05 QOR. The owner links an Ed25519 authenticator with a 24-hour expiry, then a separate relayer account submits the EVM authorization under its own hybrid signature. The shop has a third, registered messaging identity. For the demonstration all three accounts come from one operator-supplied mnemonic at distinct HD indices, and a domain-separated HMAC of the relayer’s classical key derives the delegated Ed25519 key in memory. A compromise of the mnemonic compromises all three roles. Separate custody is the trust boundary for production.
+
+## Spending and key compromise
+
+- **Agent overspend or prompt injection.** The deterministic policy evaluates clue value, and the optional advisor can suggest only a final candidate. Even a bypass of the policy reaches Diana’s enabled account-level rule. The rule limits the agent to 50,000 uqor per approved execution and normally 100,000 uqor per UTC day, allows one denomination, and scopes contract calldata to `ClueShop.buyClue`. Diana’s EVM permission also admits plain transfers within its spending checks. The target/selector entry applies to calldata calls. A stolen agent key can use the remaining permitted allowance until expiry or owner revocation. [Diana account-abstraction spending rules](https://docs.qorechain.io/developer-guide/account-abstraction/#spending-rules)
+- **Classical owner key compromised.** An owner EVM transaction can use a live window only within its block, transaction, total-outflow and destination bounds. Opening or replacing the window or linking another spending key requires the owner’s ML-DSA-87 layer. The session window allows one visit to the shop and 50,000 uqor of maximum value plus fee. The separate creation window is unscoped for one transaction and 90 blocks. A stolen classical key can race for that slot while it is live. [EVM authorization window reference](https://docs.qorechain.io/developer-guide/evm-window-reference/)
+- **Delegated authorization tampering or replay.** The Ed25519 signature binds the Diana chain ID, account, contract, value, calldata, per-key nonce and inner gas limit. Diana consumes the nonce after an authorized execution, including an inner refusal, and the shop limits duplicate purchases for each buyer/session/clue. The agent’s Ed25519 authorization is classical. The surrounding native relayer transaction uses a hybrid signature. [Authenticator v2 digest and nonces](https://docs.qorechain.io/sdk/guides/authenticators/#sign-bytes-byte-exact)
+
+## Message substitution
+
+QoreSign verifies secp256k1 and the registered ML-DSA-87 key for the expected signer. Each signature binds the Diana message domain and the project’s message kind, session identifier, clue step and payload. Requests bind the shop, price, clue ID and purpose. Answers bind those sessions and clues to the purchase hash and the exact text and eliminations. A clue is used only after a successful inner result, on-chain purchase-state read and commitment match. Classical signature forgery alone leaves the ML-DSA-87 layer to defeat. The viewer displays imported evidence and links for independent verification. [QoreSign message signing v1](https://docs.qorechain.io/qoresign/spec/message-signing-v1/)
+
+## Residual risks and evidence
+
+This is a Diana demonstration. The riddle catalog is public source, so the commitment demonstrates integrity and purchase-linked delivery. The shop can delay delivery after payment. The relayer can withhold a signed request, and a refused attempt can still cost the relayer a native transaction fee. The owner and testnet operators remain trusted. A successful refusal demonstration carries a committed transaction hash and a spending-limit reason. A network error, missing result, permission denial or Solidity revert alone is insufficient evidence.

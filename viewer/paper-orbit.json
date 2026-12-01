@@ -1,0 +1,112 @@
+{
+  "schema": "one-more-clue/replay/v1",
+  "source": "illustrative",
+  "chainId": "qorechain-diana",
+  "sessionId": "0x97141791f6f89ceeb29f5bf49c6d0057193263826c5b8cd1696025dfbadeca51",
+  "offer": {
+    "id": "paper-orbit",
+    "title": "Paper Orbit",
+    "prompt": "Every winter I lose my last room. Someone hangs a new house in my place, and its first room opens on the same wall. What am I?",
+    "candidates": [
+      {
+        "answer": "A wall calendar",
+        "weight": 40
+      },
+      {
+        "answer": "A folded map",
+        "weight": 38
+      },
+      {
+        "answer": "A birdhouse",
+        "weight": 15
+      },
+      {
+        "answer": "An advent calendar",
+        "weight": 7
+      }
+    ],
+    "expectedGainsBps": [
+      4511,
+      1489,
+      0
+    ]
+  },
+  "budgetUqor": 100000,
+  "dailyLimitUqor": 100000,
+  "solveValueUqor": 500000,
+  "events": [
+    {
+      "kind": "opened",
+      "messages": [],
+      "remainingUqor": 100000
+    },
+    {
+      "kind": "purchase",
+      "decision": {
+        "guess": "A wall calendar",
+        "confidenceBps": 4000,
+        "gainBps": 4511,
+        "expectedValueUqor": 225550,
+        "action": "buy",
+        "reason": "The expected gain exceeds the price and the clue fits the budget."
+      },
+      "clueNumber": 1,
+      "clue": "My rooms each have about thirty numbered squares.",
+      "payment": {
+        "outcome": "paid",
+        "commitment": "0x83957b4d652a8854ff02a60690d762f75cb59c06753b454287f812f5d2d97f0e",
+        "valueUqor": 50000,
+        "reason": "Illustrative fixed-price purchase."
+      },
+      "messages": [],
+      "remainingUqor": 50000
+    },
+    {
+      "kind": "purchase",
+      "decision": {
+        "guess": "A wall calendar",
+        "confidenceBps": 8510,
+        "gainBps": 1489,
+        "expectedValueUqor": 74450,
+        "action": "buy",
+        "reason": "The expected gain exceeds the price and the clue fits the budget."
+      },
+      "clueNumber": 2,
+      "clue": "At least one room is called July.",
+      "payment": {
+        "outcome": "paid",
+        "commitment": "0x4da33e29bb719300f6a10d338c1b993828607188761ab11f57b0f766961f8acf",
+        "valueUqor": 50000,
+        "reason": "Illustrative fixed-price purchase."
+      },
+      "messages": [],
+      "remainingUqor": 0
+    },
+    {
+      "kind": "guess",
+      "decision": {
+        "guess": "A wall calendar",
+        "confidenceBps": 10000,
+        "gainBps": 0,
+        "expectedValueUqor": 0,
+        "action": "guess",
+        "reason": "The remaining budget cannot buy another clue."
+      },
+      "guess": "A wall calendar",
+      "solved": true,
+      "messages": [],
+      "remainingUqor": 0
+    },
+    {
+      "kind": "refusal",
+      "clueNumber": 3,
+      "payment": {
+        "outcome": "limit-refused",
+        "valueUqor": 50000,
+        "reason": "Daily uqor allowance exhausted."
+      },
+      "messages": [],
+      "remainingUqor": 0
+    }
+  ]
+}

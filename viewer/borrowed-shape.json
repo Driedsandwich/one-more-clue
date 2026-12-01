@@ -1,0 +1,112 @@
+{
+  "schema": "one-more-clue/replay/v1",
+  "source": "illustrative",
+  "chainId": "qorechain-diana",
+  "sessionId": "0x1554385062cae81daa2036302d328dd8498c0b5f6d49152363c6d72e2eef4e90",
+  "offer": {
+    "id": "borrowed-shape",
+    "title": "Borrowed Shape",
+    "prompt": "I keep the shape of a guest that’s gone. By noon I loosen my grip. The next wave takes both of us. What am I?",
+    "candidates": [
+      {
+        "answer": "A shadow on the shore",
+        "weight": 42
+      },
+      {
+        "answer": "A footprint in wet sand",
+        "weight": 34
+      },
+      {
+        "answer": "A shell impression in clay",
+        "weight": 16
+      },
+      {
+        "answer": "A trail of sea foam",
+        "weight": 8
+      }
+    ],
+    "expectedGainsBps": [
+      1662,
+      2236,
+      1905
+    ]
+  },
+  "budgetUqor": 100000,
+  "dailyLimitUqor": 100000,
+  "solveValueUqor": 500000,
+  "events": [
+    {
+      "kind": "opened",
+      "messages": [],
+      "remainingUqor": 100000
+    },
+    {
+      "kind": "purchase",
+      "decision": {
+        "guess": "A shadow on the shore",
+        "confidenceBps": 4200,
+        "gainBps": 1662,
+        "expectedValueUqor": 83100,
+        "action": "buy",
+        "reason": "The expected gain exceeds the price and the clue fits the budget."
+      },
+      "clueNumber": 1,
+      "clue": "My edges are grains you could brush away with your thumb.",
+      "payment": {
+        "outcome": "paid",
+        "commitment": "0x35f602fb2e39da46bd7c64e371156aed3fc247a307aac7e4270a667c93c46bb5",
+        "valueUqor": 50000,
+        "reason": "Illustrative fixed-price purchase."
+      },
+      "messages": [],
+      "remainingUqor": 50000
+    },
+    {
+      "kind": "purchase",
+      "decision": {
+        "guess": "A footprint in wet sand",
+        "confidenceBps": 5862,
+        "gainBps": 2236,
+        "expectedValueUqor": 111800,
+        "action": "buy",
+        "reason": "The expected gain exceeds the price and the clue fits the budget."
+      },
+      "clueNumber": 2,
+      "clue": "The guest left five small dents ahead of one long hollow.",
+      "payment": {
+        "outcome": "paid",
+        "commitment": "0xd7ee6af2b12a3ebc2a985fbe3f371e996813b4a2a82ae3727cc0fda791442400",
+        "valueUqor": 50000,
+        "reason": "Illustrative fixed-price purchase."
+      },
+      "messages": [],
+      "remainingUqor": 0
+    },
+    {
+      "kind": "guess",
+      "decision": {
+        "guess": "A footprint in wet sand",
+        "confidenceBps": 8095,
+        "gainBps": 1905,
+        "expectedValueUqor": 95250,
+        "action": "guess",
+        "reason": "The remaining budget cannot buy another clue."
+      },
+      "guess": "A footprint in wet sand",
+      "solved": true,
+      "messages": [],
+      "remainingUqor": 0
+    },
+    {
+      "kind": "refusal",
+      "clueNumber": 3,
+      "payment": {
+        "outcome": "limit-refused",
+        "valueUqor": 50000,
+        "reason": "Daily uqor allowance exhausted."
+      },
+      "messages": [],
+      "remainingUqor": 0
+    }
+  ]
+}

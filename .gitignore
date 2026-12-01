@@ -1,0 +1,10 @@
+node_modules/
+dist/
+out/
+cache/
+.diana/
+runs/
+.env
+.env.*
+*.pem
+*.key
