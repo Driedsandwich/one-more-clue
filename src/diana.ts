@@ -9,7 +9,7 @@ import {
   type EncodeObject, type UnifiedAccount,
 } from "@qorechain/sdk";
 import { createHmac } from "node:crypto";
-import { createPublicClient, createWalletClient, hexToBytes, http, type Address, type Hex } from "viem";
+import { createPublicClient, createWalletClient, hexToBytes, http, type Address, type Chain, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { assertMessageContext, authenticate, CHAIN_ID, type MessageBody, type MessageSigner } from "./messages.js";
 import { PRICE_UQOR } from "./policy.js";
@@ -21,12 +21,14 @@ const RPC = "https://rpc-testnet.qore.host";
 const EVM = "https://evm-testnet.qore.host";
 
 export const chain = createClient({ network: "testnet", endpoints: { rest: REST, rpc: RPC, evmRpc: EVM } });
-export const evm = createPublicClient({ chain: qorechainTestnet, transport: http(EVM, { timeout: 10_000 }) });
+// The chain type in @qorechain/evm 0.14.0 differs from viem 2.58; the value is the same.
+const evmChain = qorechainTestnet as unknown as Chain;
+export const evm = createPublicClient({ chain: evmChain, transport: http(EVM, { timeout: 10_000 }) });
 
 export function evmWallet(account: UnifiedAccount) {
   return createWalletClient({
     account: privateKeyToAccount(account.privateKey as Hex),
-    chain: qorechainTestnet, transport: http(EVM, { timeout: 10_000, retryCount: 0 }),
+    chain: evmChain, transport: http(EVM, { timeout: 10_000, retryCount: 0 }),
   });
 }
 
