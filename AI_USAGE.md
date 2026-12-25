@@ -8,6 +8,6 @@ Codex drafted the Solidity contract and tests, TypeScript policy and scripts, th
 
 ## Human contribution
 
-The builder set the creative direction and the separation between what can run locally and what requires a funded Diana account. The first live validation, account custody, review of the submitted public evidence and publication remain with the builder. Record any additional human edits or review results here before submission.
+The builder set the creative direction and the separation between what can run locally and what requires a funded Diana account. The first live validation, account custody, review of the submitted public evidence and publication remain with the builder.
 
 The runtime policy uses candidate weights and an expected-value calculation. The optional final-answer advisor is disabled in the CLI.
