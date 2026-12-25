@@ -1,6 +1,6 @@
 # One More Clue
 
-A player gives an agent a riddle and a budget. The agent weighs the expected value of each clue against its fixed price, buys useful clues, and gives a final answer. QoreChain Diana enforces what its delegated key can spend.
+A player gives an agent a riddle and a budget. The agent weighs the expected value of each clue against its fixed price, buys useful clues, and gives a final answer. The design relies on QoreChain Diana to enforce what its delegated key can spend; that on-chain flow has not been run yet, and the bundled replays are illustrative.
 
 **Build Before Q-Day · Post-Quantum AI Agents.** “Scoped EVM window; transaction, value, duration and target limits; smart-account spending rules; authenticated messaging.” [Category requirements](https://build.qorechain.io/prizes)
 
@@ -67,11 +67,11 @@ unset QORECHAIN_MNEMONIC
 - If a broadcast times out, look up any printed transaction hash before retrying. The setup file `.diana/state.json` contains public metadata and the `.diana/running` directory prevents overlapping local commands. A stopped process can leave that empty directory behind.
 - `revoke` uses the player’s hybrid signature to disable the linked key. The repo ignores the session output and local setup data. For a public submission, intentionally copy the chosen replay into `media/` after reviewing it.
 
-## Submission evidence
+## Diana status
 
-The Diana deployment, receipts and public addresses are pending the first funded run. List the player, relayer and shop-signer `qor1` addresses on the project page, plus the shop’s deployed EVM address in the project description. The relay account submits the clue transactions. Include the deployment, scoped opening, owner visit, link, two successful purchases and refusal transaction hashes in the submitted README or replay. The project page checks kits by package name and features by transactions from listed addresses. [Builder FAQ](https://build.qorechain.io/faq)
+No Diana deployment, receipts or public addresses are recorded in this repository, and the on-chain flow has not been run ([verification record](docs/VERIFICATION.md)). The bundled replays are illustrative.
 
-Use [the cover](media/cover.png), [video script](docs/VIDEO_SCRIPT.md) and [AI workflow](AI_USAGE.md). The [narrated preview](media/demo-preview.mp4) illustrates the offline replay. The script includes the takes that require Diana receipts. The submission closes on 2 December 2026 at 23:59 UTC. [Official rules](https://build.qorechain.io/rules)
+Use [the cover](media/cover.png), [video script](docs/VIDEO_SCRIPT.md) and [AI workflow](AI_USAGE.md). The [narrated preview](media/demo-preview.mp4) illustrates the offline replay. The script includes the takes that require Diana receipts. The submission period closed on 2 December 2026 at 23:59 UTC. [Official rules](https://build.qorechain.io/rules)
 
 ## Credits
 
